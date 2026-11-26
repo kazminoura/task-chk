@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#1769aa">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="記録カレンダー">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <title>記録カレンダー</title>
+</head>
+<body>
+<header>
+  <div><h1>記録カレンダー</h1><p>5つのボタンで、忘れず記録。</p></div>
+  <button id="settingsBtn" class="secondary">設定</button>
+</header>
+<main>
+  <section class="button-grid" id="buttonGrid" aria-label="記録ボタン"></section>
+  <section class="panel">
+    <div class="calendar-head">
+      <button id="prevMonth" class="icon-btn" aria-label="前の月">‹</button>
+      <h2 id="monthTitle"></h2>
+      <button id="nextMonth" class="icon-btn" aria-label="次の月">›</button>
+    </div>
+    <div class="weekdays"><span>日</span><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span>土</span></div>
+    <div id="calendar" class="calendar"></div>
+    <p class="hint">● は記録がある日です。日付を選ぶと下に履歴が表示されます。</p>
+  </section>
+  <section class="panel">
+    <div class="history-head"><h2 id="historyTitle">記録履歴</h2><span id="dayCount" class="muted"></span></div>
+    <div id="history" class="history"></div>
+  </section>
+  <section class="panel">
+    <h2>通知について</h2>
+    <p class="small">期限を過ぎると、アプリを開いている間は5分ごとに通知します。iPhoneでホーム画面に追加したWebアプリのバックグラウンド通知には、別途Web Pushサーバーの設定が必要です。</p>
+    <button id="notifyBtn" class="secondary full">通知を許可する</button>
+    <p id="notifyStatus" class="muted small"></p>
+  </section>
+</main>
+
+<dialog id="settingsDialog">
+  <form method="dialog" id="settingsForm">
+    <div class="dialog-head"><h2>ボタン設定</h2><button class="icon-btn" value="cancel" aria-label="閉じる">×</button></div>
+    <div id="settingsRows"></div>
+    <div class="dialog-actions"><button value="cancel" class="secondary">閉じる</button><button id="saveSettings" value="save" class="primary">保存</button></div>
+  </form>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
